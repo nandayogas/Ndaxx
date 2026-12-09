@@ -37,7 +37,7 @@ img{max-width:100%;display:block}
 /* header */
 header{height:76px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;background:rgba(5,7,10,.86);backdrop-filter:blur(18px)}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:block}.brand img{height:26px;width:auto}
+.brand{display:block}.brand img{height:34px;width:auto}
 nav{display:flex;gap:34px}nav a,.nav-right{font:10px var(--mono);letter-spacing:.14em;color:#b8c3d1}nav a:hover{color:var(--blue)}
 .nav-right{display:flex;gap:20px;align-items:center}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:9px 12px}
 /* hero */
@@ -74,7 +74,9 @@ h2{font:800 clamp(46px,7vw,82px)/.9 var(--display);text-transform:uppercase;marg
 /* filter + projects */
 .filters{display:flex;gap:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
 .filter{border:0;background:transparent;color:var(--muted);padding:10px 18px;font:10px var(--mono);letter-spacing:.13em;cursor:pointer}.filter.active,.filter:hover{background:var(--blue);color:#fff}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.projects{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.projects .project:nth-child(-n+3){grid-column:span 2}
+.projects .project:nth-child(n+4){grid-column:span 3}
 .project{border:1px solid var(--line);background:var(--panel);transition:.35s;overflow:hidden;cursor:pointer}
 .project:hover,.project:focus-visible{transform:translateY(-7px);border-color:var(--blue);box-shadow:0 15px 50px rgba(22,139,255,.1);outline:none}
 .project.hide{display:none}
@@ -121,12 +123,12 @@ h2{font:800 clamp(46px,7vw,82px)/.9 var(--display);text-transform:uppercase;marg
 .contact{padding:100px 0 80px}.contact-box{border:1px solid var(--line);padding:clamp(28px,6vw,70px);position:relative;overflow:hidden;background:linear-gradient(120deg,#0a111b,#05070a)}
 .contact-box:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(22,139,255,.25);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 40px rgba(22,139,255,.025),0 0 0 80px rgba(22,139,255,.02);pointer-events:none}
 .contact-box h2{max-width:700px}.contact-box .cta{margin-top:28px;position:relative;z-index:2}
-footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand img{height:30px;width:auto}
+footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand img{height:40px;width:auto}
 .footer-links{display:flex;gap:22px}.footer-links a{font:9px var(--mono);color:var(--muted)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
 /* responsive */
 @media(max-width:800px){
- header{height:64px}.brand img{height:21px}
+ header{height:64px}.brand img{height:28px}
  nav{display:none;position:absolute;top:64px;left:0;right:0;padding:22px 4%;background:#080d14;border-bottom:1px solid var(--line);flex-direction:column;gap:20px}nav.open{display:flex}
  .menu{display:block}.nav-right{display:none}
  .hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:74px 0 10px}
@@ -146,6 +148,8 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .reveal{opacity:1;transform:none}
 }
+@media(max-width:800px){.projects .project{grid-column:auto}.projects .project:nth-child(5){grid-column:span 2}}
+@media(max-width:520px){.projects .project:nth-child(5){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -159,7 +163,7 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 
 <header>
  <div class="wrap nav">
-  <a class="brand" href="#home" aria-label="FRAME/RAW — home"><img src="assets/brand/navigation_logo.png" alt="FRAME/RAW" width="240" height="60"></a>
+  <a class="brand" href="#home" aria-label="FRAME/RAW — home"><img src="assets/brand/navigation_logo.png" alt="FRAME/RAW" width="524" height="82"></a>
   <nav id="nav">
    <a href="#home">HOME</a><a href="#archive">ARCHIVE</a><a href="#services">LAB</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
   </nav>
@@ -228,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 </main>
 
 <img class="sep" src="assets/brand/blue_separator.svg" alt="" width="1200" height="24" aria-hidden="true" loading="lazy">
-<footer><div class="wrap footer-row"><a class="brand footer-brand" href="#home" aria-label="FRAME/RAW — back to top"><img src="assets/brand/footer_logo.png" alt="FRAME/RAW" width="200" height="50" loading="lazy"></a><div class="mono">© 2026 FRAME/RAW — ALL VISUALS, NO LIMITS.</div><div class="footer-links"><a href="#home">BACK TO TOP ↑</a><a href="#archive">ARCHIVE</a></div></div></footer>
+<footer><div class="wrap footer-row"><a class="brand footer-brand" href="#home" aria-label="FRAME/RAW — back to top"><img src="assets/brand/footer_logo.png" alt="FRAME/RAW" width="438" height="71" loading="lazy"></a><div class="mono">© 2026 FRAME/RAW — ALL VISUALS, NO LIMITS.</div><div class="footer-links"><a href="#home">BACK TO TOP ↑</a><a href="#archive">ARCHIVE</a></div></div></footer>
 
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Project preview">
  <div class="lb-bar"><span class="demo-badge">DEMO PROJECT</span>
