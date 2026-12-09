@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { prefersReducedMotion } from "@/lib/performance";
 
 export default function Preloader({ onDone }: { onDone: () => void }) {
@@ -69,7 +70,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
       </button>
 
       <Image
-        src="/brand/loading_screen_logo.png"
+        src={asset("/brand/loading_screen_logo.png")}
         alt="FRAME/RAW"
         width={1600}
         height={800}

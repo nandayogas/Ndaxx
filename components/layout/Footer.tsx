@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
+import { asset } from "@/lib/asset";
 
 export default function Footer() {
   return (
@@ -16,7 +17,7 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-wrap items-start justify-between gap-10">
-        <Image src="/brand/footer_logo.png" alt="FRAME/RAW" width={200} height={50} className="h-10 w-auto" />
+        <Image src={asset("/brand/footer_logo.png")} alt="FRAME/RAW" width={200} height={50} className="h-10 w-auto" />
 
         <div>
           <div className="flex flex-wrap gap-8 font-display text-xl uppercase text-silver/60">
