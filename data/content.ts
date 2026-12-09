@@ -1,29 +1,34 @@
-import type { ArchiveItem, Project, Skill } from "@/types";
+import type { Category, Project } from "@/types";
 
-/* PLACEHOLDER — ganti dengan karya nyata. Jangan isi dengan klaim yang belum diverifikasi. */
+export const CATEGORIES: Category[] = ["ALL", "VFX", "COLOR", "COMMERCIAL", "SHORT FILM"];
 
+/* Judul, tahun, dan kategori dari brief. Deskripsi, role, dan software masih placeholder. */
 export const PROJECTS: Project[] = [
-  { id: "alpha", title: "PROJECT ALPHA", category: "VFX", year: "2026" },
-  { id: "beta", title: "PROJECT BETA", category: "COLOR", year: "2025" },
-  { id: "gamma", title: "PROJECT GAMMA", category: "COMMERCIAL", year: "2025" },
-  { id: "delta", title: "PROJECT DELTA", category: "SHORT FILM", year: "2024" },
-  { id: "epsilon", title: "PROJECT EPSILON", category: "VFX", year: "2024" },
-  { id: "zeta", title: "PROJECT ZETA", category: "COLOR", year: "2023" },
-];
-
-export const ARCHIVE: ArchiveItem[] = [
-  { id: 0, type: "photo", caption: "IMG_01 · PLACEHOLDER", height: 260 },
-  { id: 1, type: "exp", caption: "EXP_01 · PLACEHOLDER", height: 380 },
-  { id: 2, type: "video", caption: "VID_01 · PLACEHOLDER", height: 190 },
-  { id: 3, type: "photo", caption: "IMG_02 · PLACEHOLDER", height: 320 },
-  { id: 4, type: "exp", caption: "EXP_02 · PLACEHOLDER", height: 260 },
-  { id: 5, type: "video", caption: "VID_02 · PLACEHOLDER", height: 380 },
-  { id: 6, type: "photo", caption: "IMG_03 · PLACEHOLDER", height: 190 },
-  { id: 7, type: "exp", caption: "EXP_03 · PLACEHOLDER", height: 320 },
-];
-
-export const SKILLS: Skill[] = [
-  { name: "SKILL — [ISI]", level: 80 },
-  { name: "SKILL — [ISI]", level: 65 },
-  { name: "SKILL — [ISI]", level: 90 },
+  {
+    id: "vfx-2026",
+    title: "VFX PROJECT",
+    category: "VFX",
+    year: "2026",
+    description: "[DESKRIPSI PROJECT — ganti dengan ringkasan pekerjaan VFX ini]",
+    role: "[ROLE]",
+    software: "[SOFTWARE]",
+  },
+  {
+    id: "color-2026",
+    title: "COLOR GRADING",
+    category: "COLOR",
+    year: "2026",
+    description: "[DESKRIPSI PROJECT — ganti dengan ringkasan color grading ini]",
+    role: "[ROLE]",
+    software: "[SOFTWARE]",
+  },
+  {
+    id: "commercial-2025",
+    title: "COMMERCIAL",
+    category: "COMMERCIAL",
+    year: "2025",
+    description: "[DESKRIPSI PROJECT — ganti dengan ringkasan commercial ini]",
+    role: "[ROLE]",
+    software: "[SOFTWARE]",
+  },
 ];

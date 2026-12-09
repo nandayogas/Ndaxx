@@ -5,11 +5,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        pink: "#FF168C",
-        hot: "#FF4DB8",
-        ink: "#050505",
-        muted: "#171717",
-        offwhite: "#F5F5F5",
+        ink: "#05070A",
+        blue: "#168BFF",
+        ice: "#7DCBFF",
+        steel: "#1F2A36",
+        silver: "#D6DEE8",
       },
       fontFamily: {
         display: ["var(--font-anton)", "Impact", "sans-serif"],

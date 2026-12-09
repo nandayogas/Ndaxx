@@ -1,44 +1,92 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { motion, useScroll } from "framer-motion";
+import { Maximize, Minimize, Menu, Volume2, VolumeX, X } from "lucide-react";
+import { formatTimecode } from "@/lib/timecode";
 
+/* LAB belum punya section sendiri, sementara diarahkan ke About. */
 const LINKS: [string, string][] = [
-  ["#portfolio", "Works"],
-  ["#about", "About"],
-  ["#archive", "Archive"],
-  ["#lab", "Lab"],
-  ["#contact", "Contact"],
+  ["#home", "HOME"],
+  ["#archive", "ARCHIVE"],
+  ["#about", "LAB"],
+  ["#about", "ABOUT"],
+  ["#contact", "CONTACT"],
 ];
 
 export default function Nav() {
+  const [tc, setTc] = useState("00:00:00:00");
+  const [full, setFull] = useState(false);
+  const [sound, setSound] = useState(false);
   const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+
+  useEffect(() => {
+    const id = window.setInterval(() => setTc(formatTimecode()), 1000 / 24);
+    const onFs = () => setFull(Boolean(document.fullscreenElement));
+    document.addEventListener("fullscreenchange", onFs);
+    return () => {
+      window.clearInterval(id);
+      document.removeEventListener("fullscreenchange", onFs);
+    };
+  }, []);
+
+  const toggleFull = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen().catch(() => {});
+  };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[60] flex items-center justify-between px-[6vw] py-5 mix-blend-difference">
-      <a href="#hero" className="font-display text-[22px] uppercase tracking-wide">FRAME//RAW</a>
-      <nav aria-label="Utama">
-        <ul
-          className={
-            open
-              ? "fixed inset-y-0 right-0 flex w-[70vw] flex-col gap-8 bg-ink p-10 pt-28"
-              : "hidden md:flex md:gap-7"
-          }
-        >
+    <header className="fixed inset-x-0 top-0 z-[60] border-b border-steel bg-ink/60 backdrop-blur-md">
+      <div className="flex items-center justify-between gap-6 px-[6vw] py-4">
+        <a href="#home" className="display text-xl">
+          FRAME<span className="text-blue">//</span>RAW
+        </a>
+
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Utama">
           {LINKS.map(([href, label]) => (
-            <li key={href}>
-              <a href={href} onClick={() => setOpen(false)} className="mono text-white hover:text-pink">{label}</a>
-            </li>
+            <a key={label} href={href} className="mono text-silver transition-colors hover:text-blue">
+              {label}
+            </a>
           ))}
-        </ul>
-      </nav>
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className="mono border border-white px-3 py-2 text-white md:hidden"
-      >
-        {open ? "CLOSE" : "MENU"}
-      </button>
+        </nav>
+
+        <div className="flex items-center gap-5">
+          <span className="mono hidden tabular-nums lg:inline">{tc}</span>
+          <button type="button" aria-label="Layar penuh" onClick={toggleFull} className="text-silver hover:text-blue">
+            {full ? <Minimize size={18} /> : <Maximize size={18} />}
+          </button>
+          <button
+            type="button"
+            aria-label={sound ? "Matikan suara" : "Nyalakan suara"}
+            onClick={() => setSound((s) => !s)}
+            className="text-silver hover:text-blue"
+          >
+            {sound ? <Volume2 size={18} /> : <VolumeX size={18} />}
+          </button>
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="text-silver md:hidden"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav className="flex flex-col gap-5 border-t border-steel bg-ink px-[6vw] py-6 md:hidden">
+          {LINKS.map(([href, label]) => (
+            <a key={label} href={href} onClick={() => setOpen(false)} className="mono text-silver hover:text-blue">
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
+
+      <motion.div className="h-px origin-left bg-blue" style={{ scaleX: scrollYProgress }} />
     </header>
   );
 }

@@ -1,65 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Magnetic from "@/components/effects/Magnetic";
 
-const LINES = ["VISUALS", "BEYOND", "LIMITS."];
+const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false, loading: () => null });
 
-function formatTimecode(): string {
-  const f = Math.floor(performance.now() / (1000 / 24));
-  const ff = f % 24;
-  const totalSec = Math.floor(f / 24);
-  const ss = totalSec % 60;
-  const mm = Math.floor(totalSec / 60) % 60;
-  const hh = Math.floor(totalSec / 3600) % 24;
-  return [hh, mm, ss, ff].map((n) => String(n).padStart(2, "0")).join(":");
-}
+const LINES = [
+  { text: "VISUALS", cls: "text-silver" },
+  { text: "BEYOND", cls: "text-silver" },
+  { text: "LIMITS.", cls: "text-blue" },
+];
+
+const SLICES = [18, 42, 67];
 
 export default function Hero({ ready }: { ready: boolean }) {
-  const [tc, setTc] = useState("00:00:00:00");
-
-  useEffect(() => {
-    const id = window.setInterval(() => setTc(formatTimecode()), 1000 / 24);
-    return () => window.clearInterval(id);
-  }, []);
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 600], [0, -120]);
 
   return (
-    <section id="hero" className="relative flex min-h-screen flex-col justify-center px-[6vw] pt-36">
-      <div className="mono absolute left-[6vw] top-28 hidden md:block">
-        REC ● FRAME_001<br />LAT −6.1783 / LON 106.6319
-      </div>
-      <div className="mono absolute right-[6vw] top-28 hidden text-right md:block">PINKPRINT v1.0</div>
-      <div className="mono absolute bottom-8 right-[6vw]">
-        TIMECODE<br />
-        <span className="tabular-nums">{tc}</span>
+    <section id="home" className="relative grid min-h-screen items-center gap-10 overflow-hidden px-[6vw] pb-16 pt-36 lg:grid-cols-[1.05fr_1fr]">
+      <div className="relative z-10">
+        <div className="mono flex items-center gap-3">
+          <span className="h-px w-10 bg-blue" />
+          DIGITAL CREATIVE PORTFOLIO
+        </div>
+        <h1 className="display mt-6 text-[clamp(70px,13vw,210px)]">
+          {LINES.map((l, i) => (
+            <span key={l.text} className="block overflow-hidden pb-[.04em]">
+              <motion.span
+                className={`inline-block ${l.cls}`}
+                initial={{ y: "110%" }}
+                animate={ready ? { y: 0 } : { y: "110%" }}
+                transition={{ duration: 1.1, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {l.text}
+              </motion.span>
+            </span>
+          ))}
+        </h1>
+        <div className="mt-12">
+          <Magnetic>
+            <a href="#archive" className="btn">
+              EXPLORE MY DIGITAL ARCHIVE <ArrowRight size={16} />
+            </a>
+          </Magnetic>
+        </div>
       </div>
 
-      <h1 className="display text-[clamp(84px,19vw,300px)]">
-        {LINES.map((text, i) => (
-          <span key={text} className="block overflow-hidden pb-[.04em]">
-            <motion.span
-              className={`inline-block ${
-                i === 1 ? "pl-[18vw] text-transparent [-webkit-text-stroke:1px_#F5F5F5]" : ""
-              } ${i === 2 ? "text-pink" : ""}`}
-              initial={{ y: "110%" }}
-              animate={ready ? { y: 0 } : { y: "110%" }}
-              transition={{ duration: 1.1, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-            >
-              {text}
-            </motion.span>
-          </span>
+      <motion.div style={{ y }} className="relative h-[55vh] lg:h-[78vh]">
+        <HeroScene />
+
+        {SLICES.map((top, i) => (
+          <div
+            key={top}
+            className="glitch-bar pointer-events-none absolute inset-x-0 h-[6px] bg-blue/40"
+            style={{ top: `${top}%`, animationDelay: `${i * 0.7}s` }}
+            aria-hidden="true"
+          />
         ))}
-      </h1>
 
-      <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
-        <p className="max-w-sm text-[15px] leading-relaxed text-neutral-400">
-          Personal visual studio. Eksperimen cinematic, grafis, dan dunia digital yang dibangun dari garis pink dan ruang gelap.
-        </p>
-        <Magnetic>
-          <a href="#portfolio" className="btn">EXPLORE MY WORKS →</a>
-        </Magnetic>
-      </div>
+        <div className="mono absolute left-0 top-0">EST. 2026<br />INDEPENDENT<br />CREATIVE</div>
+        <div className="mono absolute right-0 top-1/3 text-right">VFX<br />COLOR<br />MOTION<br />DESIGN</div>
+        <div className="mono absolute bottom-0 left-0 right-0 flex justify-between">
+          <span>X 0.00 · Y 0.00</span>
+          <span>SCALE 1:1</span>
+        </div>
+
+        <span className="absolute left-0 top-0 h-4 w-4 border-l border-t border-ice" />
+        <span className="absolute right-0 top-0 h-4 w-4 border-r border-t border-ice" />
+        <span className="absolute bottom-6 left-0 h-4 w-4 border-b border-l border-ice" />
+        <span className="absolute bottom-6 right-0 h-4 w-4 border-b border-r border-ice" />
+      </motion.div>
     </section>
   );
 }

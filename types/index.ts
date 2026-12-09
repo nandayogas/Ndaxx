@@ -6,18 +6,8 @@ export interface Project {
   title: string;
   category: ProjectCategory;
   year: string;
+  description: string;
+  role: string;
+  software: string;
   video?: string;
-  poster?: string;
-}
-
-export interface ArchiveItem {
-  id: number;
-  type: "photo" | "exp" | "video";
-  caption: string;
-  height: number;
-}
-
-export interface Skill {
-  name: string;
-  level: number;
 }

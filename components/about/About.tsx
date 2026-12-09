@@ -1,45 +1,47 @@
 "use client";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { SKILLS } from "@/data/content";
+
+const AboutGlobe = dynamic(() => import("@/components/three/AboutGlobe"), { ssr: false, loading: () => null });
+
+const CARDS = [
+  { label: "LOCATION", value: "BASED IN INDONESIA" },
+  { label: "EXPERIENCE", value: "+10 YEARS" },
+  { label: "SPECIALIZATION", value: "VFX · COLOR · MOTION" },
+];
 
 export default function About() {
   return (
-    <section id="about" className="border-t border-white/10 px-[6vw] py-28">
-      <div className="mono mb-14">02 / ABOUT</div>
-      <div className="grid items-center gap-16 md:grid-cols-[1.1fr_.9fr]">
+    <section id="about" className="border-t border-steel px-[6vw] py-28">
+      <div className="grid items-center gap-16 lg:grid-cols-2">
         <div>
-          <h2 className="display text-[clamp(60px,9vw,150px)]">ABOUT<br />ME.</h2>
-          <p className="mt-8 max-w-xl leading-relaxed text-neutral-300">
-            Ganti teks ini dengan cerita singkat Anda. Bagian ini sengaja tidak berisi pengalaman kerja, klien, atau penghargaan karena belum diverifikasi.
+          <div className="mono">02 / ABOUT</div>
+          <h2 className="display mt-4 text-[clamp(60px,9vw,150px)]">ABOUT ME</h2>
+          <p className="mt-8 max-w-md text-lg leading-relaxed text-silver/80">
+            A creative mind exploring the intersection of technology, visuals, and imagination.
           </p>
-          <div className="mt-10 grid gap-5">
-            {SKILLS.map((s) => (
-              <div key={s.name}>
-                <div className="mono flex justify-between">
-                  <span>{s.name}</span>
-                  <span>{s.level}</span>
-                </div>
-                <div className="mt-2 h-1 bg-white/10">
-                  <motion.div
-                    className="h-full bg-pink"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${s.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.4, ease: [0.2, 0.7, 0.2, 1] }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mono mt-10">LOCATION — [KOTA] · AVAILABLE — [STATUS]</div>
         </div>
 
-        <div className="relative aspect-[4/5] border border-pink/50">
-          <Image src="/profile.png" alt="Foto profil" fill sizes="(max-width: 768px) 90vw, 40vw" className="object-cover" />
-          <div className="pointer-events-none absolute inset-[14px] border border-dashed border-pink/50" />
-          <div className="mono absolute bottom-[14px] left-[14px] bg-black px-2.5 py-1.5">PROFILE_01 · [NAMA]</div>
+        <div>
+          <div className="relative h-[380px] border border-steel">
+            <AboutGlobe />
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {CARDS.map((c, i) => (
+              <motion.div
+                key={c.label}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="glass p-5"
+              >
+                <div className="mono">{c.label}</div>
+                <div className="mt-3 font-display text-2xl uppercase leading-tight">{c.value}</div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

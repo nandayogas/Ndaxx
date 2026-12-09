@@ -1,73 +1,85 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import { prefersReducedMotion } from "@/lib/performance";
 
 export default function Preloader({ onDone }: { onDone: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
   const [pct, setPct] = useState(0);
-  const [show, setShow] = useState(true);
+  const [gone, setGone] = useState(false);
+
+  /* Transisi keluar memakai GSAP, lalu memberi tahu halaman bahwa hero boleh muncul. */
+  const finish = useCallback(() => {
+    const el = ref.current;
+    if (!el) {
+      setGone(true);
+      onDone();
+      return;
+    }
+    gsap.to(el, {
+      yPercent: -100,
+      duration: 0.9,
+      ease: "expo.inOut",
+      onComplete: () => {
+        setGone(true);
+        onDone();
+      },
+    });
+  }, [onDone]);
 
   useEffect(() => {
     if (prefersReducedMotion()) {
-      setShow(false);
+      setGone(true);
       onDone();
       return;
     }
     const start = performance.now();
-    const DURATION = 1800;
     let raf = 0;
     let timer = 0;
     const step = (now: number) => {
-      const p = Math.min((now - start) / DURATION, 1);
+      const p = Math.min((now - start) / 1800, 1);
       setPct(Math.round(p * 100));
-      if (p < 1) {
-        raf = requestAnimationFrame(step);
-      } else {
-        timer = window.setTimeout(() => { setShow(false); onDone(); }, 350);
-      }
+      if (p < 1) raf = requestAnimationFrame(step);
+      else timer = window.setTimeout(finish, 300);
     };
     raf = requestAnimationFrame(step);
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(timer);
     };
-  }, [onDone]);
+  }, [finish, onDone]);
 
-  const skip = () => { setShow(false); onDone(); };
+  if (gone) return null;
 
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          key="preloader"
-          role="status"
-          aria-live="polite"
-          className="fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-ink px-[6vw] py-[6vh]"
-          exit={{ y: "-100%" }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        >
-          <motion.div
-            className="absolute inset-x-0 h-[2px] bg-pink shadow-[0_0_18px_#FF168C]"
-            initial={{ top: 0 }}
-            animate={{ top: "100%" }}
-            transition={{ duration: 1.4, ease: "linear", repeat: Infinity }}
-          />
-          <button type="button" onClick={skip} className="mono absolute right-[6vw] top-[6vh] opacity-60 hover:opacity-100">
-            SKIP ▸
-          </button>
-          <div className="display text-[clamp(40px,8vw,120px)]">
-            FRAME<span className="text-pink">//</span>RAW
-          </div>
-          <div>
-            <div className="display text-right text-[clamp(90px,22vw,320px)] tabular-nums">{String(pct).padStart(2, "0")}</div>
-            <div className="h-[2px] overflow-hidden bg-white/10">
-              <div className="h-full origin-left bg-pink" style={{ transform: `scaleX(${pct / 100})` }} />
-            </div>
-            <div className="mono mt-4">LOADING ASSETS — PINKPRINT EDITION</div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      ref={ref}
+      role="status"
+      aria-live="polite"
+      className="grid-bg fixed inset-0 z-[100] flex flex-col justify-between overflow-hidden bg-ink px-[6vw] py-[6vh]"
+    >
+      <div
+        className="pointer-events-none absolute inset-x-0 h-px bg-blue shadow-[0_0_14px_#168BFF]"
+        style={{ animation: "scan 2.2s linear infinite" }}
+      />
+      <button type="button" onClick={finish} className="mono absolute right-[6vw] top-[6vh] opacity-60 hover:opacity-100">
+        SKIP ▸
+      </button>
+
+      <div className="glitch display text-[clamp(40px,8vw,120px)]">
+        FRAME<span className="text-blue">//</span>RAW
+      </div>
+
+      <div>
+        <div className="display text-right text-[clamp(90px,20vw,300px)] tabular-nums text-blue">
+          {String(pct).padStart(2, "0")}%
+        </div>
+        <div className="mt-4 h-px w-full bg-steel">
+          <div className="h-px origin-left bg-blue" style={{ transform: `scaleX(${pct / 100})` }} />
+        </div>
+        <div className="mono mt-4">LOADING ARCHIVE — BLUEPRINT EDITION</div>
+      </div>
+    </div>
   );
 }
