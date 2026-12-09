@@ -94,6 +94,24 @@ h2{font:800 clamp(46px,7vw,82px)/.9 var(--display);text-transform:uppercase;marg
 .lightbox figcaption{font:10px var(--mono);letter-spacing:.16em;color:var(--ice);text-transform:uppercase}
 .lb-close{position:absolute;top:20px;right:20px;background:none;border:1px solid var(--line);color:var(--white);padding:10px 14px;font:10px var(--mono);letter-spacing:.14em;cursor:pointer}
 .lb-close:hover{border-color:var(--blue);color:var(--blue)}
+/* demo projects */
+.project-image video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s;z-index:1}
+.project.playing video{opacity:1}
+.demo-badge{position:absolute;left:12px;top:12px;z-index:4;background:rgba(5,7,10,.8);border:1px solid var(--line);color:var(--ice);font:9px var(--mono);letter-spacing:.16em;padding:6px 8px}
+.play{position:absolute;right:12px;bottom:12px;z-index:4;width:38px;height:38px;border:1px solid var(--blue);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-size:11px;background:rgba(5,7,10,.6)}
+.project:hover .play{background:var(--blue);color:#fff}
+.lightbox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:5vh 5%}
+.lb-bar{width:min(90vw,1000px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lb-btn{background:none;border:1px solid var(--line);color:var(--white);padding:9px 12px;font:9px var(--mono);letter-spacing:.14em;cursor:pointer}
+.lb-btn:hover,.lb-btn:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+.lb-btn[hidden]{display:none}
+.lb-stage{width:min(90vw,1000px);aspect-ratio:16/9;border:1px solid var(--line);background:#05070a;position:relative}
+.lb-stage video,.lb-stage img,.lb-stage model-viewer{width:100%;height:100%;display:block;object-fit:contain;background:#05070a}
+.lb-cap{font:10px var(--mono);letter-spacing:.16em;color:var(--ice);text-transform:uppercase;margin:0;text-align:center}
+.lb-note{font:9px var(--mono);letter-spacing:.14em;color:var(--muted);margin:0;text-align:center}
+.lightbox .lb-close{display:none}
+@media(max-width:520px){.lb-stage{aspect-ratio:4/3}}
 /* about, services, contact */
 .about{background:linear-gradient(90deg,rgba(8,13,20,.85),rgba(5,7,10,.4));border-block:1px solid var(--line)}
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.about-copy p{color:#aeb9c7;font-size:15px;line-height:1.9;max-width:550px}
@@ -177,11 +195,28 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 
 <section class="wrap" id="archive">
  <div class="section-head reveal"><div><div class="kicker">01 / SELECTED WORKS</div><h2>THE ARCHIVE<span class="blue">.</span></h2></div><p class="section-note">A curated selection of visual experiments, cinematic worlds and digital craft.</p></div>
- <div class="filters reveal"><button class="filter active" data-filter="all">ALL WORKS</button><button class="filter" data-filter="vfx">VFX</button><button class="filter" data-filter="color">COLOR</button><button class="filter" data-filter="film">SHORT FILM</button></div>
+ <div class="filters reveal" role="group" aria-label="Filter kategori"><button class="filter active" data-filter="all">ALL WORKS</button><button class="filter" data-filter="3d">3D ART</button><button class="filter" data-filter="vfx">VFX</button><button class="filter" data-filter="motion">MOTION DESIGN</button><button class="filter" data-filter="film">CINEMATIC FILM</button><button class="filter" data-filter="color">COLOR GRADING</button></div>
  <div class="projects">
-  <article class="project reveal" data-category="vfx" tabindex="0" role="button" aria-label="Open VOID PROTOCOL"><div class="project-image"><img src="assets/art/project-vfx.svg" alt="Abstract VFX environment" width="900" height="560" loading="lazy" decoding="async"><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div><div class="project-info"><strong>VOID PROTOCOL</strong><small>VFX / 2026</small></div></article>
-  <article class="project reveal" data-category="color" tabindex="0" role="button" aria-label="Open CHROMA STUDY"><div class="project-image"><img src="assets/art/project-color.svg" alt="Color grading abstract artwork" width="900" height="560" loading="lazy" decoding="async"><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div><div class="project-info"><strong>CHROMA STUDY</strong><small>COLOR / 2026</small></div></article>
-  <article class="project reveal" data-category="film" tabindex="0" role="button" aria-label="Open AFTER THE SIGNAL"><div class="project-image"><img src="assets/art/project-film.svg" alt="Cinematic short film artwork" width="900" height="560" loading="lazy" decoding="async"><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div><div class="project-info"><strong>AFTER THE SIGNAL</strong><small>SHORT FILM / 2025</small></div></article>
+  <article class="project reveal" data-category="3d" data-title="NIGHT FORECOURT" data-meta="3D ART · DEMO" data-thumb="assets/demo/thumbs/3d-art.webp" data-video="assets/demo/video/3d-art.mp4" data-model="assets/models/subaru-night-scene.glb" tabindex="0" role="button" aria-label="Open NIGHT FORECOURT, demo project">
+   <div class="project-image"><img src="assets/demo/thumbs/3d-art.webp" alt="DEMO PROJECT — 3D Art render of a night forecourt scene" width="960" height="600" loading="lazy" decoding="async"><span class="demo-badge">DEMO PROJECT</span><span class="play" aria-hidden="true">▶</span><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div>
+   <div class="project-info"><strong>NIGHT FORECOURT</strong><small>3D ART / DEMO</small></div>
+  </article>
+  <article class="project reveal" data-category="vfx" data-title="PLASMA STUDY" data-meta="VFX · DEMO" data-thumb="assets/demo/thumbs/vfx.webp" data-video="assets/demo/video/vfx.mp4" tabindex="0" role="button" aria-label="Open PLASMA STUDY, demo project">
+   <div class="project-image"><img src="assets/demo/thumbs/vfx.webp" alt="DEMO PROJECT — VFX concept art, plasma energy rings" width="960" height="600" loading="lazy" decoding="async"><span class="demo-badge">DEMO PROJECT</span><span class="play" aria-hidden="true">▶</span><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div>
+   <div class="project-info"><strong>PLASMA STUDY</strong><small>VFX / DEMO</small></div>
+  </article>
+  <article class="project reveal" data-category="motion" data-title="KINETIC TYPE" data-meta="MOTION DESIGN · DEMO" data-thumb="assets/demo/thumbs/motion-design.webp" data-video="assets/demo/video/motion-design.mp4" tabindex="0" role="button" aria-label="Open KINETIC TYPE, demo project">
+   <div class="project-image"><img src="assets/demo/thumbs/motion-design.webp" alt="DEMO PROJECT — motion design concept art, kinetic bars and slash" width="960" height="600" loading="lazy" decoding="async"><span class="demo-badge">DEMO PROJECT</span><span class="play" aria-hidden="true">▶</span><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div>
+   <div class="project-info"><strong>KINETIC TYPE</strong><small>MOTION / DEMO</small></div>
+  </article>
+  <article class="project reveal" data-category="film" data-title="LETTERBOX STUDY" data-meta="CINEMATIC FILM · DEMO" data-thumb="assets/demo/thumbs/cinematic-film.webp" data-video="assets/demo/video/cinematic-film.mp4" tabindex="0" role="button" aria-label="Open LETTERBOX STUDY, demo project">
+   <div class="project-image"><img src="assets/demo/thumbs/cinematic-film.webp" alt="DEMO PROJECT — cinematic film concept art, skyline in 2.39:1 letterbox" width="960" height="600" loading="lazy" decoding="async"><span class="demo-badge">DEMO PROJECT</span><span class="play" aria-hidden="true">▶</span><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div>
+   <div class="project-info"><strong>LETTERBOX STUDY</strong><small>CINEMATIC FILM / DEMO</small></div>
+  </article>
+  <article class="project reveal" data-category="color" data-title="TEAL &amp; ICE GRADE" data-meta="COLOR GRADING · DEMO" data-thumb="assets/demo/thumbs/color-grading.webp" data-video="assets/demo/video/color-grading.mp4" tabindex="0" role="button" aria-label="Open TEAL and ICE GRADE, demo project">
+   <div class="project-image"><img src="assets/demo/thumbs/color-grading.webp" alt="DEMO PROJECT — color grading concept, raw and graded split with scopes" width="960" height="600" loading="lazy" decoding="async"><span class="demo-badge">DEMO PROJECT</span><span class="play" aria-hidden="true">▶</span><span class="bracket" aria-hidden="true"></span><span class="sweep" aria-hidden="true"></span></div>
+   <div class="project-info"><strong>TEAL &amp; ICE GRADE</strong><small>COLOR GRADING / DEMO</small></div>
+  </article>
  </div>
 </section>
 
@@ -196,8 +231,12 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 <footer><div class="wrap footer-row"><a class="brand footer-brand" href="#home" aria-label="FRAME/RAW — back to top"><img src="assets/brand/footer_logo.png" alt="FRAME/RAW" width="200" height="50" loading="lazy"></a><div class="mono">© 2026 FRAME/RAW — ALL VISUALS, NO LIMITS.</div><div class="footer-links"><a href="#home">BACK TO TOP ↑</a><a href="#archive">ARCHIVE</a></div></div></footer>
 
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Project preview">
- <button class="lb-close" type="button">CLOSE ✕</button>
- <figure><img id="lb-img" src="assets/art/project-vfx.svg" alt=""><figcaption id="lb-cap"></figcaption></figure>
+ <div class="lb-bar"><span class="demo-badge">DEMO PROJECT</span>
+  <div class="lb-actions"><button class="lb-btn" id="lb-3d" type="button" hidden>INTERACTIVE 3D</button><button class="lb-btn" id="lb-full" type="button">FULLSCREEN</button><button class="lb-btn" id="lb-close" type="button">CLOSE ✕</button></div>
+ </div>
+ <div class="lb-stage" id="lb-stage"></div>
+ <p class="lb-cap" id="lb-cap"></p>
+ <p class="lb-note">CONCEPT ART · NOT A FINAL WORK</p>
 </div>
 
 <script>
@@ -227,22 +266,72 @@ document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',(
  document.querySelectorAll('.project').forEach(card=>card.classList.toggle('hide',f!=='all'&&card.dataset.category!==f));
 }));
 
-/* Lightbox project */
-const lb=document.getElementById('lb'),lbImg=document.getElementById('lb-img'),lbCap=document.getElementById('lb-cap'),lbClose=lb.querySelector('.lb-close');
+/* Demo projects: preview video saat hover (desktop), lightbox video / 3D (semua perangkat) */
+const lb=document.getElementById('lb'),stage=document.getElementById('lb-stage'),lbCap=document.getElementById('lb-cap');
+const btn3d=document.getElementById('lb-3d'),btnFull=document.getElementById('lb-full'),btnClose=document.getElementById('lb-close');
+let lbCard=null;
+function clearStage(){stage.querySelectorAll('video').forEach(v=>v.pause());stage.innerHTML='';}
 function openLb(card){
- const img=card.querySelector('img');
- lbImg.src=img.src;lbImg.alt=img.alt;
- lbCap.textContent=card.querySelector('strong').textContent+' — '+card.querySelector('small').textContent;
- lb.hidden=false;document.body.style.overflow='hidden';lbClose.focus();
+ clearStage();lbCard=card;
+ if(card.dataset.video){
+  const v=document.createElement('video');
+  v.src=card.dataset.video;v.poster=card.dataset.thumb;v.loop=true;v.muted=true;v.controls=true;
+  v.setAttribute('playsinline','');v.autoplay=true;v.preload='metadata';
+  stage.appendChild(v);
+ } else {
+  const img=document.createElement('img');img.src=card.dataset.thumb;img.alt=card.dataset.title;stage.appendChild(img);
+ }
+ btn3d.hidden=!card.dataset.model;
+ lbCap.textContent=card.dataset.title+' — '+card.dataset.meta;
+ lb.hidden=false;document.body.style.overflow='hidden';btnClose.focus();
 }
-function closeLb(){lb.hidden=true;document.body.style.overflow='';}
+function closeLb(){clearStage();lb.hidden=true;document.body.style.overflow='';lbCard=null;}
+let mvRequested=false;
+function open3d(){
+ if(!lbCard||!lbCard.dataset.model)return;
+ if(!mvRequested){
+  mvRequested=true;
+  const sc=document.createElement('script');
+  sc.type='module';sc.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@3.4.0/dist/model-viewer.min.js';
+  document.head.appendChild(sc);
+ }
+ clearStage();
+ const mv=document.createElement('model-viewer');
+ mv.setAttribute('src',lbCard.dataset.model);
+ mv.setAttribute('camera-controls','');mv.setAttribute('auto-rotate','');
+ mv.setAttribute('orientation','-90deg 0deg 0deg');
+ mv.setAttribute('environment-image','neutral');mv.setAttribute('exposure','0.9');
+ mv.setAttribute('shadow-intensity','0.8');mv.setAttribute('touch-action','pan-y');
+ mv.setAttribute('alt','DEMO PROJECT — interactive 3D scene');
+ stage.appendChild(mv);
+}
+btn3d.addEventListener('click',open3d);
+btnFull.addEventListener('click',()=>{const el=stage.firstElementChild;if(el&&el.requestFullscreen)el.requestFullscreen().catch(()=>{});});
+btnClose.addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb();});
+
+const canHover=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 document.querySelectorAll('.project').forEach(card=>{
  card.addEventListener('click',()=>openLb(card));
  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(card);}});
+ if(canHover&&card.dataset.video){
+  card.addEventListener('mouseenter',()=>{
+   let v=card.querySelector('video');
+   if(!v){
+    v=document.createElement('video');
+    v.src=card.dataset.video;v.poster=card.dataset.thumb;v.muted=true;v.loop=true;v.preload='none';
+    v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
+    card.querySelector('.project-image').insertBefore(v,card.querySelector('.bracket'));
+   }
+   card.classList.add('playing');v.play().catch(()=>{});
+  });
+  card.addEventListener('mouseleave',()=>{
+   card.classList.remove('playing');
+   const v=card.querySelector('video');if(v)v.pause();
+  });
+ }
 });
-lbClose.addEventListener('click',closeLb);
-lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb();});
 
 /* Reveal saat scroll */
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}}),{threshold:.12});
