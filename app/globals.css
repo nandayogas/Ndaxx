@@ -6,7 +6,6 @@
   html { @apply bg-ink text-offwhite; }
   body {
     @apply min-h-screen overflow-x-hidden font-sans antialiased;
-    background: #050505;
   }
   body::before {
     content: "";
