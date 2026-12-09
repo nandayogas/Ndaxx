@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000">
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f3f7"/><stop offset=".38" stop-color="#aeb8c5"/><stop offset=".72" stop-color="#566273"/><stop offset="1" stop-color="#202b3a"/></linearGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#111a27"/><stop offset=".5" stop-color="#8290a0"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.5 0 0 0 0 0.6 0 0 0 0 0.8 0 0 0 .12 0"/></filter>
+ <clipPath id="bust"><path d="M220 930 Q210 830 270 760 L300 680 Q260 620 252 530 Q215 470 235 405 Q210 300 270 205 Q310 105 425 90 Q560 58 640 150 Q725 230 690 370 Q735 440 685 520 Q670 615 610 680 L635 760 Q740 820 760 930Z"/></clipPath>
+</defs>
+<g opacity=".22" stroke="#168bff" fill="none">
+ <path d="M40 180H860M20 360H880M40 540H860M20 720H880M40 900H860"/>
+ <path d="M160 30V970M340 20V980M520 20V980M700 30V970"/>
+</g>
+<g clip-path="url(#bust)">
+ <path d="M220 930 Q210 830 270 760 L300 680 Q260 620 252 530 Q215 470 235 405 Q210 300 270 205 Q310 105 425 90 Q560 58 640 150 Q725 230 690 370 Q735 440 685 520 Q670 615 610 680 L635 760 Q740 820 760 930Z" fill="url(#stone)"/>
+ <path d="M430 90 Q560 70 640 150 Q725 230 690 370 L645 420 602 340 550 260 505 180Z" fill="#e8edf4" opacity=".55"/>
+ <path d="M235 405 Q300 270 425 245 L490 360 390 480 252 530Z" fill="#718093" opacity=".7"/>
+ <path d="M425 245L550 260 602 340 520 430 390 480Z" fill="#d7dee7" opacity=".55"/>
+ <path d="M602 340L690 370 685 520 600 560 520 430Z" fill="#344254" opacity=".65"/>
+ <path d="M252 530L390 480 430 610 300 680Z" fill="#dbe2eb" opacity=".35"/>
+ <path d="M390 480L520 430 600 560 500 650 430 610Z" fill="#8995a4" opacity=".7"/>
+ <path d="M520 430L602 340 640 470 600 560Z" fill="#eef2f6" opacity=".42"/>
+ <path d="M300 680L430 610 500 650 470 770 270 760Z" fill="#5d6a7a" opacity=".7"/>
+ <path d="M430 610L500 650 610 680 635 760 470 770Z" fill="#c3ccd7" opacity=".45"/>
+ <path d="M270 205Q350 95 480 115L425 245 300 270Z" fill="#f7f8fb" opacity=".45"/>
+ <path d="M300 390Q390 345 500 370" stroke="#1b2635" stroke-width="17" fill="none" opacity=".8"/>
+ <path d="M335 410Q390 385 445 410" stroke="#111a27" stroke-width="8" fill="none"/>
+ <path d="M500 460Q560 500 625 465" stroke="#1a2636" stroke-width="12" fill="none" opacity=".7"/>
+ <path d="M460 410L440 525 500 550" stroke="#253143" stroke-width="10" fill="none" opacity=".6"/>
+ <path d="M390 610Q470 650 555 610" stroke="#1c2735" stroke-width="10" fill="none" opacity=".65"/>
+ <path d="M270 760L635 760 760 930H220Z" fill="#202b3a" opacity=".6"/>
+ <rect x="220" y="0" width="550" height="1000" filter="url(#grain)" opacity=".25"/>
+</g>
+<!-- glitch slices -->
+<g fill="#168bff" opacity=".8">
+ <path d="M615 300H860V309H615Z"/><path d="M585 322H790V328H585Z" opacity=".5"/>
+ <path d="M250 560H470V568H250Z" opacity=".55"/><path d="M560 605H890V612H560Z" opacity=".65"/>
+</g>
+<g stroke="#7dcbff" fill="none" opacity=".9">
+ <path d="M80 120H260V160M640 90H820V270M730 780H850V900M60 820V930H210"/>
+ <path d="M120 490H240M680 490H840"/>
+</g>
+</svg>
