@@ -7,8 +7,17 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "FRAME//RAW — PINKPRINT EDITION",
-  description: "Experimental cinematic personal website.",
+  title: "FRAME/RAW — Digital Creative Portfolio",
+  description: "Futuristic cinematic digital creative portfolio.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico" }],
+    apple: "/apple-touch-icon.png",
+  },
+  openGraph: {
+    title: "FRAME/RAW",
+    description: "Visuals beyond limits.",
+    images: ["/brand/open_graph_1200x630.png"],
+  },
 };
 
 export const viewport: Viewport = {

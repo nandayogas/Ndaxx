@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll } from "framer-motion";
 import { Maximize, Minimize, Menu, Volume2, VolumeX, X } from "lucide-react";
 import { formatTimecode } from "@/lib/timecode";
@@ -39,8 +40,8 @@ export default function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-[60] border-b border-steel bg-ink/60 backdrop-blur-md">
       <div className="flex items-center justify-between gap-6 px-[6vw] py-4">
-        <a href="#home" className="display text-xl">
-          FRAME<span className="text-blue">//</span>RAW
+        <a href="#home" aria-label="FRAME/RAW — beranda">
+          <Image src="/brand/navigation_logo.png" alt="FRAME/RAW" width={240} height={60} priority className="h-7 w-auto" />
         </a>
 
         <nav className="hidden items-center gap-6 md:flex" aria-label="Utama">
