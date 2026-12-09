@@ -1,4 +1,4 @@
-FRAME/RAW WEBSITE — DEMO PROJECTS BUILD
+NDAXX WEBSITE — DEMO PROJECTS BUILD
 =======================================
 
 Open index.html in a browser. Keep the assets/ folder beside index.html.
@@ -41,4 +41,4 @@ PERFORMANCE NOTES
 DEPLOYMENT
 ----------
 Upload index.html and the complete assets/ folder to your hosting root.
-The contact email is a placeholder (hello@frameraw.studio). Replace it with your real address.
+The contact email is a placeholder (hello@ndaxx.studio). Replace it with your real address.

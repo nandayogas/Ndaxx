@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05070a">
-<meta name="description" content="FRAME/RAW — Futuristic cinematic creative studio. VFX, color, motion and design.">
+<meta name="description" content="NDAXX — Futuristic cinematic creative studio. VFX, color, motion and design.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FRAME/RAW — Visuals Beyond Limits">
+<meta property="og:title" content="NDAXX — Visuals Beyond Limits">
 <meta property="og:description" content="A digital creative portfolio.">
 <meta property="og:image" content="assets/brand/open_graph_1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>FRAME/RAW — Visuals Beyond Limits</title>
+<title>NDAXX — Visuals Beyond Limits</title>
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="alternate icon" href="assets/brand/favicon.ico" sizes="any">
@@ -29,7 +29,7 @@ img{max-width:100%;display:block}
 /* preloader: logo reveal dari brand pack + loading bar SVG */
 .preloader{position:fixed;inset:0;background:#05070a;z-index:1000;display:grid;place-items:center;transition:opacity .7s,visibility .7s}.preloader.done{opacity:0;visibility:hidden}
 .pre-stage{width:min(72vw,460px);display:grid;justify-items:center;gap:18px}
-.pre-reveal{width:100%;height:auto;animation:glitchIn 1.1s steps(2) 1 .15s}
+.pre-word{font:800 clamp(64px,16vw,140px)/1 var(--display);letter-spacing:-.02em;color:var(--white);animation:glitchIn 1.1s steps(2) 1 .15s}.pre-word i{color:var(--blue);font-style:normal}
 .load-svg{width:min(60vw,260px);height:auto;clip-path:inset(0 100% 0 0);animation:reveal 1.25s ease forwards}
 .pre-text{text-align:center}
 @keyframes reveal{to{clip-path:inset(0 0 0 0)}}
@@ -37,7 +37,7 @@ img{max-width:100%;display:block}
 /* header */
 header{height:76px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;background:rgba(5,7,10,.86);backdrop-filter:blur(18px)}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:block}.brand img{height:34px;width:auto}
+.brand{display:block}.wordmark{font:800 26px var(--display);letter-spacing:.02em;color:var(--white)}.wordmark b{color:var(--blue);font-weight:800}
 nav{display:flex;gap:34px}nav a,.nav-right{font:10px var(--mono);letter-spacing:.14em;color:#b8c3d1}nav a:hover{color:var(--blue)}
 .nav-right{display:flex;gap:20px;align-items:center}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:9px 12px}
 /* hero */
@@ -123,12 +123,12 @@ h2{font:800 clamp(46px,7vw,82px)/.9 var(--display);text-transform:uppercase;marg
 .contact{padding:100px 0 80px}.contact-box{border:1px solid var(--line);padding:clamp(28px,6vw,70px);position:relative;overflow:hidden;background:linear-gradient(120deg,#0a111b,#05070a)}
 .contact-box:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(22,139,255,.25);border-radius:50%;right:-100px;top:-180px;box-shadow:0 0 0 40px rgba(22,139,255,.025),0 0 0 80px rgba(22,139,255,.02);pointer-events:none}
 .contact-box h2{max-width:700px}.contact-box .cta{margin-top:28px;position:relative;z-index:2}
-footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand img{height:40px;width:auto}
+footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-brand .wordmark{font-size:30px}
 .footer-links{display:flex;gap:22px}.footer-links a{font:9px var(--mono);color:var(--muted)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
 /* responsive */
 @media(max-width:800px){
- header{height:64px}.brand img{height:28px}
+ header{height:64px}.wordmark{font-size:23px}
  nav{display:none;position:absolute;top:64px;left:0;right:0;padding:22px 4%;background:#080d14;border-bottom:1px solid var(--line);flex-direction:column;gap:20px}nav.open{display:flex}
  .menu{display:block}.nav-right{display:none}
  .hero{grid-template-columns:1fr;min-height:auto}.hero-copy{padding:74px 0 10px}
@@ -153,9 +153,9 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 </style>
 </head>
 <body>
-<div class="preloader" id="preloader" role="status" aria-label="Loading FRAME/RAW">
+<div class="preloader" id="preloader" role="status" aria-label="Loading NDAXX">
  <div class="pre-stage">
-  <img class="pre-reveal" id="reveal" src="assets/brand/logo_reveal.gif" alt="FRAME/RAW" width="900" height="360">
+  <div class="pre-word">NDAXX<i>.</i></div>
   <img class="load-svg" src="assets/brand/loading_bar.svg" alt="" width="600" height="30">
   <div class="mono pre-text">INITIALIZING VISUAL SYSTEM</div>
  </div>
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 
 <header>
  <div class="wrap nav">
-  <a class="brand" href="#home" aria-label="FRAME/RAW — home"><img src="assets/brand/navigation_logo.png" alt="FRAME/RAW" width="524" height="82"></a>
+  <a class="brand" href="#home" aria-label="NDAXX — home"><span class="wordmark">NDAXX<b>.</b></span></a>
   <nav id="nav">
    <a href="#home">HOME</a><a href="#archive">ARCHIVE</a><a href="#services">LAB</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a>
   </nav>
@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
  </div>
 </section>
 
-<div class="ticker">FRAME/RAW <span>✳</span> VISUAL DEVELOPMENT <span>✳</span> CINEMATIC EXPERIMENTS <span>✳</span> CREATIVE TECHNOLOGY <span>✳</span> FRAME/RAW</div>
+<div class="ticker">NDAXX <span>✳</span> VISUAL DEVELOPMENT <span>✳</span> CINEMATIC EXPERIMENTS <span>✳</span> CREATIVE TECHNOLOGY <span>✳</span> NDAXX</div>
 <img class="sep" src="assets/brand/blue_separator.svg" alt="" width="1200" height="24" aria-hidden="true" loading="lazy">
 
 <section class="wrap" id="archive">
@@ -224,15 +224,15 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
  </div>
 </section>
 
-<section class="about" id="about"><div class="wrap about-grid"><div class="about-copy reveal"><div class="kicker">02 / THE CREATIVE MIND</div><h2>BUILT TO<br>IMAGINE<span class="blue">.</span></h2><p>FRAME/RAW is an independent creative identity exploring the intersection of technology, visuals and imagination. We build visual experiences with a cinematic point of view — from bold concepts to carefully crafted details.</p><a class="cta" href="#contact">MORE ABOUT THE STUDIO <span class="blue">↗</span></a></div><div class="stats reveal"><div class="stat"><b>03+</b><span>CREATIVE DISCIPLINES</span></div><div class="stat"><b>4K</b><span>VISUAL MINDSET</span></div><div class="stat"><b>∞</b><span>IDEAS IN MOTION</span></div><div class="stat"><b>2026</b><span>INDEPENDENT STUDIO</span></div></div></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><div class="about-copy reveal"><div class="kicker">02 / THE CREATIVE MIND</div><h2>BUILT TO<br>IMAGINE<span class="blue">.</span></h2><p>NDAXX is an independent creative identity exploring the intersection of technology, visuals and imagination. We build visual experiences with a cinematic point of view — from bold concepts to carefully crafted details.</p><a class="cta" href="#contact">MORE ABOUT THE STUDIO <span class="blue">↗</span></a></div><div class="stats reveal"><div class="stat"><b>03+</b><span>CREATIVE DISCIPLINES</span></div><div class="stat"><b>4K</b><span>VISUAL MINDSET</span></div><div class="stat"><b>∞</b><span>IDEAS IN MOTION</span></div><div class="stat"><b>2026</b><span>INDEPENDENT STUDIO</span></div></div></div></section>
 
 <section class="wrap" id="services"><div class="section-head reveal"><div><div class="kicker">03 / WHAT WE DO</div><h2>THE LAB<span class="blue">.</span></h2></div><p class="section-note">Creative disciplines connected by one visual language.</p></div><div class="services reveal"><div class="service"><em>01 /</em><h3>VISUAL FX</h3><p>Atmospheric worlds, compositing and digital environments.</p></div><div class="service"><em>02 /</em><h3>COLOR</h3><p>Intentional color, mood and cinematic finishing.</p></div><div class="service"><em>03 /</em><h3>MOTION</h3><p>Graphic movement, transitions and visual rhythm.</p></div><div class="service"><em>04 /</em><h3>DESIGN</h3><p>Identity systems and digital experiences with character.</p></div></div></section>
 
-<section class="contact wrap" id="contact"><div class="contact-box reveal"><div class="kicker">04 / START A PROJECT</div><h2>LET'S CREATE<br>SOMETHING <span class="blue">UNREAL.</span></h2><p class="section-note">Have a visual idea? Let's turn it into something extraordinary.</p><a class="cta" href="mailto:hello@frameraw.studio">GET IN TOUCH <span class="blue">↗</span></a></div></section>
+<section class="contact wrap" id="contact"><div class="contact-box reveal"><div class="kicker">04 / START A PROJECT</div><h2>LET'S CREATE<br>SOMETHING <span class="blue">UNREAL.</span></h2><p class="section-note">Have a visual idea? Let's turn it into something extraordinary.</p><a class="cta" href="mailto:hello@ndaxx.studio">GET IN TOUCH <span class="blue">↗</span></a></div></section>
 </main>
 
 <img class="sep" src="assets/brand/blue_separator.svg" alt="" width="1200" height="24" aria-hidden="true" loading="lazy">
-<footer><div class="wrap footer-row"><a class="brand footer-brand" href="#home" aria-label="FRAME/RAW — back to top"><img src="assets/brand/footer_logo.png" alt="FRAME/RAW" width="438" height="71" loading="lazy"></a><div class="mono">© 2026 FRAME/RAW — ALL VISUALS, NO LIMITS.</div><div class="footer-links"><a href="#home">BACK TO TOP ↑</a><a href="#archive">ARCHIVE</a></div></div></footer>
+<footer><div class="wrap footer-row"><a class="brand footer-brand" href="#home" aria-label="NDAXX — back to top"><span class="wordmark">NDAXX<b>.</b></span></a><div class="mono">© 2026 NDAXX — ALL VISUALS, NO LIMITS.</div><div class="footer-links"><a href="#home">BACK TO TOP ↑</a><a href="#archive">ARCHIVE</a></div></div></footer>
 
 <div class="lightbox" id="lb" hidden role="dialog" aria-modal="true" aria-label="Project preview">
  <div class="lb-bar"><span class="demo-badge">DEMO PROJECT</span>
@@ -244,17 +244,16 @@ footer{border-top:1px solid var(--line);padding:28px 0}.footer-row{display:flex;
 </div>
 
 <script>
-/* Preloader: GIF logo reveal, lalu berhenti di frame terakhir (PNG) dan hilang. */
+/* Preloader: tampil singkat, lalu hilang setelah halaman siap */
 (function(){
- const pre=document.getElementById('preloader'),reveal=document.getElementById('reveal'),start=Date.now();
+ const pre=document.getElementById('preloader'),start=Date.now();
  let hidden=false;
  function hidePre(){
   if(hidden)return;hidden=true;
-  reveal.src='assets/brand/logo_reveal_end.png';
-  setTimeout(()=>pre.classList.add('done'),400);
+  setTimeout(()=>pre.classList.add('done'),200);
  }
  window.addEventListener('load',()=>setTimeout(hidePre,Math.max(0,1800-(Date.now()-start))));
- setTimeout(hidePre,4500); /* pengaman jika load tertunda */
+ setTimeout(hidePre,4500);
 })();
 
 /* Menu mobile */
